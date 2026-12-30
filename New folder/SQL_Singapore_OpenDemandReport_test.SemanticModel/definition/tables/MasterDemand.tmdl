@@ -1,0 +1,129 @@
+table MasterDemand
+	lineageTag: a30a7778-8169-469f-af28-c301457a26ac
+
+	measure Demand =
+			
+			SUM(MasterDemand[DemandMT])
+		lineageTag: 4ae8af89-fe83-4839-9355-8256db909e96
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Covered =
+			
+			COALESCE(
+			    SUM(FactCoverage[CoveredMT]),
+			    0
+			)
+		lineageTag: c57966b2-6c90-49b9-86d9-0623967d4193
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Demand' =
+			
+			[Demand] - [Covered]
+		lineageTag: 9f3fccbf-ee64-4aa3-a9c0-4bb85a0e2e74
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Open Demand' =
+			
+			DIVIDE(
+			    [Open Demand],
+			    [Demand]
+			)
+		lineageTag: 5cbbed0e-8223-40d3-bc12-dce81c651f32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Covered' =
+			
+			DIVIDE(
+			    [Covered],
+			    [Demand]
+			)
+		lineageTag: 8bb76f70-103c-4ac9-a057-52cef9499ac8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DemandID
+		dataType: int64
+		formatString: 0
+		lineageTag: af074593-b0a5-4cce-9393-95621da49ec1
+		summarizeBy: count
+		sourceColumn: DemandID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: b29c0dda-6000-4e58-832d-034921d36c08
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 31d66388-b5b1-470e-a29e-2d31010e6553
+		summarizeBy: none
+		sourceColumn: CommodityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f0db11f-4f71-4700-859d-6041a7a368f5
+		summarizeBy: none
+		sourceColumn: DeliveryMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DemandMT
+		dataType: double
+		lineageTag: a9a69607-603b-4be9-9932-8fcb928f3741
+		summarizeBy: sum
+		sourceColumn: DemandMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UpdatedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: 7912ffe9-8e4c-4d28-b03c-2372e4a24bde
+		summarizeBy: sum
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4e1f2557-0f4c-4d5e-9010-6390fde4a0c6
+		summarizeBy: none
+		sourceColumn: UpdatedAt
+
+		variation Variation
+			isDefault
+			relationship: 5ec3dfa0-8543-4309-8fed-422ccbb21b2b
+			defaultHierarchy: LocalDateTable_208a9ab8-5d84-470e-ad71-7c5392135210.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MasterDemand = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_MasterDemand = Source{[Schema="dbo",Item="MasterDemand"]}[Data]
+				in
+				    dbo_MasterDemand
+
+	annotation PBI_ResultType = Table
+

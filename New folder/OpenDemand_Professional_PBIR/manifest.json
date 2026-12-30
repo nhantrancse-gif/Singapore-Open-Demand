@@ -1,0 +1,62 @@
+{
+  "source": "SQL_Singapore_OpenDemandReport.pbix",
+  "source_sha256": "f43f18ec7977bb93b6605d60612494280fb1cec14ab25acf043fd11088feb015",
+  "model_sha256": "b2af35b4e4edda03fa81f93f2188fed96f58d9372c5b933d18a7c41b33651a9f",
+  "requiredSourcePages": [
+    "11f50f22c01009d9812c",
+    "be1ada32a5c08c470c1b"
+  ],
+  "preservedReportFilter": "DimMonth.Planning Window = true",
+  "pages": [
+    {
+      "pageName": "Executive Overview",
+      "pageId": "be1ada32a5c08c470c1b",
+      "visualCount": 15
+    },
+    {
+      "pageName": "Coverage Exposure",
+      "pageId": "d2dd8260cdf05fab8112",
+      "visualCount": 9
+    },
+    {
+      "pageName": "Commodity Intelligence",
+      "pageId": "094707161fc46c4d51c9",
+      "visualCount": 14
+    },
+    {
+      "pageName": "Customer Intelligence",
+      "pageId": "5aefcb3a30d56f66bb8e",
+      "visualCount": 9
+    },
+    {
+      "pageName": "Detailed Demand Matrix",
+      "pageId": "11f50f22c01009d9812c",
+      "visualCount": 10
+    }
+  ],
+  "knownFields": [
+    "DetailMetric.Matrix Value",
+    "DetailMetric.Metric",
+    "DimCommodity.CommodityName",
+    "DimCustomerGroupRegion.CustomerGroup",
+    "DimMonth.Month Name",
+    "DimMonth.MonthNumber",
+    "DimMonth.Quarter",
+    "DimMonth.Year Month",
+    "DimMonth.YearNumber",
+    "DimRegion.RegionName",
+    "DimRegion.Reporting Country",
+    "MasterDemand.% Covered",
+    "MasterDemand.% Open Demand",
+    "MasterDemand.Covered",
+    "MasterDemand.Demand",
+    "MasterDemand.Open Demand"
+  ],
+  "validation": {
+    "jsonParse": true,
+    "visualBounds": true,
+    "noOverlaps": true,
+    "projectionRefsMatchOriginal": true,
+    "PowerBIDesktopOpenTest": false
+  }
+}

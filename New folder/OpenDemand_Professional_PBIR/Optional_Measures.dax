@@ -1,0 +1,50 @@
+// Add individually in Power BI Desktop (Modeling > New measure), using MasterDemand.
+// Optional: not required for the report pages in the ZIP.
+// Existing demand and coverage measures are used unchanged.
+// M0 + M1 + M2 (three delivery months, including current month).
+Near-term Open Demand =
+VAR FirstMonth = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+VAR EndMonth = EDATE(FirstMonth, 3)
+RETURN
+    CALCULATE(
+        'MasterDemand'[Open Demand],
+        KEEPFILTERS(
+            FILTER(
+                ALL('DimMonth'),
+                DATE('DimMonth'[YearNumber], 'DimMonth'[MonthNumber], 1) >= FirstMonth
+                    && DATE('DimMonth'[YearNumber], 'DimMonth'[MonthNumber], 1) < EndMonth
+            )
+        )
+    )
+
+// M0-M2 actual coverage rate; use numerator/denominator rather than averaging percentages.
+Near-term Coverage Rate =
+VAR FirstMonth = DATE(YEAR(TODAY()), MONTH(TODAY()), 1)
+VAR EndMonth = EDATE(FirstMonth, 3)
+VAR WindowMonths =
+    FILTER(
+        ALL('DimMonth'),
+        DATE('DimMonth'[YearNumber], 'DimMonth'[MonthNumber], 1) >= FirstMonth
+            && DATE('DimMonth'[YearNumber], 'DimMonth'[MonthNumber], 1) < EndMonth
+    )
+RETURN
+    DIVIDE(
+        CALCULATE('MasterDemand'[Covered], KEEPFILTERS(WindowMonths)),
+        CALCULATE('MasterDemand'[Demand], KEEPFILTERS(WindowMonths))
+    )
+
+// Customer group share of positive Open Demand; based on existing group measure.
+// This intentionally excludes non-positive group open demand from numerator and denominator.
+// Put this measure in a card, format as percentage.
+Top 5 Customer Open Share =
+VAR G =
+    FILTER(
+        ADDCOLUMNS(
+            ALLSELECTED('DimCustomerGroupRegion'[CustomerGroup]),
+            "@Open", CALCULATE('MasterDemand'[Open Demand])
+        ),
+        [@Open] > 0
+    )
+VAR T = TOPN(5, G, [@Open], DESC, 'DimCustomerGroupRegion'[CustomerGroup], ASC)
+RETURN
+    DIVIDE(SUMX(T, [@Open]), SUMX(G, [@Open]))

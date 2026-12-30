@@ -1,0 +1,102 @@
+table DimMonth
+	lineageTag: af4bac74-6db0-4498-b232-58da68711781
+
+	column MonthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: efe5a153-a46c-46a2-bca2-164dcd2257d9
+		summarizeBy: none
+		sourceColumn: MonthDate
+
+		variation Variation
+			isDefault
+			relationship: 8ec40d32-2525-44a4-a0c6-3317ed6e72a8
+			defaultHierarchy: LocalDateTable_ebcc5683-a19d-4c82-b31b-de9df2e244c2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f6a7155-4c93-42ec-a2fc-90be41a462ee
+		summarizeBy: sum
+		sourceColumn: YearNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: ec972f57-3913-4538-9217-c5fae95aeeed
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthLabel
+		dataType: string
+		lineageTag: bda60a50-c957-4eed-a3be-66449075c2cc
+		summarizeBy: none
+		sourceColumn: MonthLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' =
+			
+			FORMAT(DimMonth[MonthDate], "MMM", "en-US")
+		lineageTag: 3899190e-a4f8-4df3-a673-ac9d27e2231c
+		summarizeBy: none
+		sortByColumn: MonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month' =
+			
+			FORMAT(DimMonth[MonthDate], "MMM yy", "en-US")
+		lineageTag: d462c875-72da-4f74-bb03-186f94eddc97
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planning Window' =
+			
+			VAR CurrentDate = UTCNOW() + 7 / 24
+			VAR CurrentMonth =
+			    DATE(YEAR(CurrentDate), MONTH(CurrentDate), 1)
+			RETURN
+			    DimMonth[MonthDate] >= CurrentMonth
+			    && DimMonth[MonthDate] < EDATE(CurrentMonth, 13)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2d0c987d-0fad-49ce-9239-9eeb078f2345
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNumber = QUARTER(DimMonth[MonthDate])
+		formatString: 0
+		lineageTag: 07be765e-cc57-467d-a229-6d2044f052a0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & DimMonth[QuarterNumber]
+		lineageTag: 55611cc2-df9c-4b27-b91d-07aaf6cf37ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_DimMonth = Source{[Schema="dbo",Item="DimMonth"]}[Data]
+				in
+				    dbo_DimMonth
+
+	annotation PBI_ResultType = Table
+

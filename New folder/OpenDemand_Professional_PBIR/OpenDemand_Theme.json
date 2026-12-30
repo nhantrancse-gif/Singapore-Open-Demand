@@ -1,0 +1,41 @@
+{
+  "name": "Open Demand | Corporate Trading",
+  "dataColors": [
+    "#397CA6",
+    "#C6842C",
+    "#16836D",
+    "#7B6CA8",
+    "#537B8A",
+    "#D3A44E",
+    "#577FBD",
+    "#7D9D95"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D3545",
+  "tableAccent": "#143448",
+  "good": "#16836D",
+  "neutral": "#C6842C",
+  "bad": "#C45C50",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 32,
+      "color": "#1D3545"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#1D3545"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#1D3545"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#1D3545"
+    }
+  }
+}

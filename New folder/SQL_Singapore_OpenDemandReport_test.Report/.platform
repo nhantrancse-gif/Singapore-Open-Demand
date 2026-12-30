@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SQL_Singapore_OpenDemandReport_test"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "144005b1-b8bd-45dd-b6f7-5639548e009e"
+  }
+}

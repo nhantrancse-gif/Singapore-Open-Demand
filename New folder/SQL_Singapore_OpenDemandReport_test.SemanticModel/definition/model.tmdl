@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCommodity","DimCustomer","DimCustomerGroupRegion","DimMonth","DimRegion","FactCoverage","MasterDemand"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCommodity
+ref table DateTableTemplate_de84d335-325c-4325-b4df-9be92f4a3730
+ref table LocalDateTable_77ce125c-4f8f-403a-9a1e-035666dabaa8
+ref table DimCustomer
+ref table DimCustomerGroupRegion
+ref table DimMonth
+ref table LocalDateTable_ebcc5683-a19d-4c82-b31b-de9df2e244c2
+ref table DimRegion
+ref table LocalDateTable_9bc503bb-32cd-457a-b934-78c997cca23d
+ref table FactCoverage
+ref table LocalDateTable_2abff34a-cf66-4ef2-9f20-149dbf2231a8
+ref table MasterDemand
+ref table LocalDateTable_208a9ab8-5d84-470e-ad71-7c5392135210
+ref table DetailMetric
+
+ref cultureInfo en-US
+

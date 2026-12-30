@@ -1,0 +1,73 @@
+relationship 76cdb48d-f17c-4514-b309-6b5a9ebb2f6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCommodity.CreatedAt
+	toColumn: LocalDateTable_77ce125c-4f8f-403a-9a1e-035666dabaa8.Date
+
+relationship 8ec40d32-2525-44a4-a0c6-3317ed6e72a8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMonth.MonthDate
+	toColumn: LocalDateTable_ebcc5683-a19d-4c82-b31b-de9df2e244c2.Date
+
+relationship 2fa0e6e5-de60-437a-98e1-22f34c3af3d7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimRegion.CreatedAt
+	toColumn: LocalDateTable_9bc503bb-32cd-457a-b934-78c997cca23d.Date
+
+relationship 53b6acf1-8569-4b4c-8e94-14789167c90f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactCoverage.UpdatedAt
+	toColumn: LocalDateTable_2abff34a-cf66-4ef2-9f20-149dbf2231a8.Date
+
+relationship 5ec3dfa0-8543-4309-8fed-422ccbb21b2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MasterDemand.UpdatedAt
+	toColumn: LocalDateTable_208a9ab8-5d84-470e-ad71-7c5392135210.Date
+
+relationship cc70327f-d8bd-4a4d-901a-5206b0131420
+	fromColumn: DimCustomer.GroupRegionID
+	toColumn: DimCustomerGroupRegion.GroupRegionID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5afeaa66-47e0-471a-8900-89fbbb435eb1
+	fromColumn: DimCustomerGroupRegion.RegionID
+	toColumn: DimRegion.RegionID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2be3a435-73a9-4c1e-9be8-02f981de02c5
+	fromColumn: FactCoverage.CommodityID
+	toColumn: DimCommodity.CommodityID
+
+	annotation PBI_IsFromSource = FS
+
+relationship c7777d1f-1f81-48b2-9435-a5274dd82fe3
+	fromColumn: FactCoverage.GroupRegionID
+	toColumn: DimCustomerGroupRegion.GroupRegionID
+
+	annotation PBI_IsFromSource = FS
+
+relationship a1f5ec87-2e32-4157-ae52-79b8f03270d9
+	fromColumn: FactCoverage.DeliveryMonth
+	toColumn: DimMonth.MonthDate
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9cbe1ec8-fbc6-4f4d-8351-1106aec55dd3
+	fromColumn: MasterDemand.CommodityID
+	toColumn: DimCommodity.CommodityID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 71deabfa-6035-4879-b559-a28c9a283c7c
+	fromColumn: MasterDemand.CustomerID
+	toColumn: DimCustomer.CustomerID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4f6219be-2943-4eb3-bb43-2e29a249f646
+	fromColumn: MasterDemand.DeliveryMonth
+	toColumn: DimMonth.MonthDate
+
+	annotation PBI_IsFromSource = FS
+

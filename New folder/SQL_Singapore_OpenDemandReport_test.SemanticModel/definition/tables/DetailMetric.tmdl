@@ -1,0 +1,47 @@
+table DetailMetric
+	lineageTag: 8ba5676c-7b64-4d09-8150-f43bb3b19ded
+
+	measure 'Matrix Value' =
+			
+			SWITCH(
+			    SELECTEDVALUE(DetailMetric[Metric]),
+			    "% Open Demand", [% Open Demand],
+			    "Open Demand", [Open Demand],
+			    [Open Demand]
+			)
+		lineageTag: d1f8351f-1fa3-4a75-9fc0-5d01631a01ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Metric
+		lineageTag: 30ca2e17-c0ae-4b91-a095-1698012ba389
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: d7cf34a6-d2f0-4fc8-9ffa-0b155a416c9f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DetailMetric = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        {"% Open Demand", 1},
+				        {"Open Demand", 2}
+				    }
+				)
+
+	annotation PBI_Id = d127b379a0df4f359612dc1007b68ccf
+

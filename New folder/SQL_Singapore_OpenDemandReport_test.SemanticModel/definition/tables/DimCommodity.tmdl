@@ -1,0 +1,62 @@
+table DimCommodity
+	lineageTag: afbf05ad-170a-4d5e-a307-7951c12bcd81
+
+	column CommodityID
+		dataType: int64
+		formatString: 0
+		lineageTag: e705a566-b7ba-45c8-b2fb-fa0a5d04f08b
+		summarizeBy: none
+		sourceColumn: CommodityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityCode
+		dataType: string
+		lineageTag: 5950c4ef-0b29-40e8-83c2-221b0524f387
+		summarizeBy: none
+		sourceColumn: CommodityCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityName
+		dataType: string
+		lineageTag: bf2b7747-b0bf-41fd-abb2-d5c850f5625a
+		summarizeBy: none
+		sourceColumn: CommodityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 63a4e42a-dab0-4325-8955-0bd661c03c67
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa723abb-4050-4832-bf99-0d6e27e79267
+		summarizeBy: none
+		sourceColumn: CreatedAt
+
+		variation Variation
+			isDefault
+			relationship: 76cdb48d-f17c-4514-b309-6b5a9ebb2f6f
+			defaultHierarchy: LocalDateTable_77ce125c-4f8f-403a-9a1e-035666dabaa8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCommodity = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_DimCommodity = Source{[Schema="dbo",Item="DimCommodity"]}[Data]
+				in
+				    dbo_DimCommodity
+
+	annotation PBI_ResultType = Table
+

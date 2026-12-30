@@ -1,0 +1,85 @@
+table FactCoverage
+	lineageTag: a2b5ad22-0866-4059-8c78-259ee803c715
+
+	column CoverageID
+		dataType: int64
+		formatString: 0
+		lineageTag: b7dce0ae-f08a-4ad7-93a6-f58639a68e4e
+		summarizeBy: count
+		sourceColumn: CoverageID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupRegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 132d8b21-2ecd-421a-a67d-27b3fc90f1f3
+		summarizeBy: none
+		sourceColumn: GroupRegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommodityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 371fbcaa-407f-413a-9fc2-3a7e8f9a44d6
+		summarizeBy: none
+		sourceColumn: CommodityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ff8b483-a7c0-41b4-a7e2-c3d68c0ef358
+		summarizeBy: none
+		sourceColumn: DeliveryMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CoveredMT
+		dataType: double
+		lineageTag: 7fd3226a-3834-450b-bc59-45eb37182171
+		summarizeBy: sum
+		sourceColumn: CoveredMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UpdatedBy
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d41403d-fe2c-4d51-803f-9ff9e0c0b5fc
+		summarizeBy: sum
+		sourceColumn: UpdatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0acfbf3c-8e25-4848-8d5e-f0a144ad0e43
+		summarizeBy: none
+		sourceColumn: UpdatedAt
+
+		variation Variation
+			isDefault
+			relationship: 53b6acf1-8569-4b4c-8e94-14789167c90f
+			defaultHierarchy: LocalDateTable_2abff34a-cf66-4ef2-9f20-149dbf2231a8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCoverage = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_FactCoverage = Source{[Schema="dbo",Item="FactCoverage"]}[Data]
+				in
+				    dbo_FactCoverage
+
+	annotation PBI_ResultType = Table
+

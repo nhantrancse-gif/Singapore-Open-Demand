@@ -1,0 +1,60 @@
+table DimRegion
+	lineageTag: 9bacc51d-7596-4edf-88d8-3ec918bc178d
+
+	column RegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5110afd2-1d8c-4900-bcbb-95f12bdce29e
+		summarizeBy: none
+		sourceColumn: RegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: bff4ee13-c40f-49a1-b318-7bd279f4d596
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1481c8ec-53e5-4e64-b4c8-03e16033a74e
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b9c3149-a561-4fae-bc0f-59f0e4a1988e
+		summarizeBy: none
+		sourceColumn: CreatedAt
+
+		variation Variation
+			isDefault
+			relationship: 2fa0e6e5-de60-437a-98e1-22f34c3af3d7
+			defaultHierarchy: LocalDateTable_9bc503bb-32cd-457a-b934-78c997cca23d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reporting Country' = "ADMVN"
+		lineageTag: 5a3c496d-46f1-4357-8695-9f60895c8dc4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_DimRegion = Source{[Schema="dbo",Item="DimRegion"]}[Data]
+				in
+				    dbo_DimRegion
+
+	annotation PBI_ResultType = Table
+

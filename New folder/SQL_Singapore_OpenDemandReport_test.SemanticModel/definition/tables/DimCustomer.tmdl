@@ -1,0 +1,149 @@
+table DimCustomer
+	lineageTag: c871dd2c-67ec-4fea-9f32-8daf51030c15
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5be17eb9-22f9-42e5-b57f-d8f1ea487345
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		lineageTag: a99f35b8-52b4-47cb-bf66-71a1b1979e8b
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 205e9ebf-df47-4ea0-bff6-9c2738bd694e
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupRegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 55e7771f-df55-49fb-9372-a8d5d34fbab0
+		summarizeBy: none
+		sourceColumn: GroupRegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 487155c7-5d60-414c-a93a-8fa6592a26a2
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityName
+		dataType: string
+		lineageTag: 103c7f29-724b-4a29-b2b5-258792119bcc
+		summarizeBy: none
+		sourceColumn: FacilityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerGOSID
+		dataType: string
+		lineageTag: f994feab-b517-490b-8d95-1715bb5dec4f
+		summarizeBy: none
+		sourceColumn: CustomerGOSID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 68917be0-88b0-4e16-b58d-965112c1ffd3
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9f53ad80-a230-48fe-8f2a-6e4fe437c816
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 5407c111-f67d-4e1f-925f-da91adccc8d2
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: a1c303b4-b5fa-4e8b-ac3c-a311886dc28b
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: e77a6e88-4fe2-45f4-a79a-41cb8dc0e1ea
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerSubType
+		dataType: string
+		lineageTag: a2d324f5-81c7-40d2-bcdb-387792acbb21
+		summarizeBy: none
+		sourceColumn: CustomerSubType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchasePreference
+		dataType: string
+		lineageTag: 77496a3e-55ce-4ea8-825d-3a9c642a621f
+		summarizeBy: none
+		sourceColumn: PurchasePreference
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityProduction
+		dataType: double
+		lineageTag: f6c94d28-8d49-4699-865b-c00cc3506c13
+		summarizeBy: sum
+		sourceColumn: CapacityProduction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualProduction
+		dataType: double
+		lineageTag: 929a5e4e-4c97-447c-8b0c-1485b826b59a
+		summarizeBy: sum
+		sourceColumn: ActualProduction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_DimCustomer = Source{[Schema="dbo",Item="DimCustomer"]}[Data]
+				in
+				    dbo_DimCustomer
+
+	annotation PBI_ResultType = Table
+

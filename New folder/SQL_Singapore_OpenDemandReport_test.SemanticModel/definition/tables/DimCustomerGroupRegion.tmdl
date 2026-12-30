@@ -1,0 +1,49 @@
+table DimCustomerGroupRegion
+	lineageTag: 67837da9-88ea-4cac-a12e-14f174f34aca
+
+	column GroupRegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: aa9b714e-d41b-4ced-9017-4924673a47b8
+		summarizeBy: none
+		sourceColumn: GroupRegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerGroup
+		dataType: string
+		lineageTag: 597071ea-6d43-454c-ae82-ae5eb065acc0
+		summarizeBy: none
+		sourceColumn: CustomerGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionID
+		dataType: int64
+		formatString: 0
+		lineageTag: d3cec2b6-776c-451d-b780-da57aa466dce
+		summarizeBy: none
+		sourceColumn: RegionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 24784292-79cf-41d2-9d5e-11e83cbd1002
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomerGroupRegion = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("database-1.cyji0ymww6vz.us-east-1.rds.amazonaws.com,1433", "ADM_OpenDemand"),
+				    dbo_DimCustomerGroupRegion = Source{[Schema="dbo",Item="DimCustomerGroupRegion"]}[Data]
+				in
+				    dbo_DimCustomerGroupRegion
+
+	annotation PBI_ResultType = Table
+
